@@ -855,3 +855,27 @@ enum SuspendState: Equatable, RawRepresentable {
         }
     }
 }
+
+// MARK: - Pod identity for host apps
+
+extension PodState {
+    /// The pod's lot as printed on its packaging, e.g. "PR1U07292621" for
+    /// DASH and Omnipod 5 pods or "L12345" for Eros pods. Same value as the
+    /// "Lot" row in the pod details view.
+    public var printedLot: String {
+        if podType.isEros {
+            return String(format: "L%05u", lotNo)
+        }
+        return lotDecode(lot: lotNo).readableText
+    }
+
+    /// The pod's sequence number (TID), zero padded as shown in the pod details view.
+    public var sequenceNumber: String {
+        String(format: "%07d", lotSeq)
+    }
+
+    /// Human readable pod type, e.g. "Omnipod 5".
+    public var podTypeDescription: String {
+        podType.description
+    }
+}
